@@ -240,7 +240,9 @@ async function run_non_interactively(files, argv) {
         step('Compile', response.compile);
     }
 
-    step('Run', response.run);
+    if (response.run) {
+        step('Run', response.run);
+    }
 }
 
 exports.handler = async argv => {
